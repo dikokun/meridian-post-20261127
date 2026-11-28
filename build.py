@@ -134,8 +134,9 @@ def story_card(img, d, story, x, y, w, h, P, hero=False):
     nf = F("arch9", 13 if hero else 10)
     d.text((x + 6, y + (3 if hero else 2)), str(story["n"]), font=nf,
            fill=(255, 255, 255))
+    num_w = text_w(d, str(story["n"]), nf)
     pf = F("arch8", 11 if hero else 9)
-    d.text((x + (24 if hero else 18), y + (4 if hero else 3)),
+    d.text((x + 6 + num_w + (7 if hero else 6), y + (4 if hero else 3)),
            story["place"], font=pf, fill=(255, 255, 255))
     cw = int(text_w(d, story["conf"], F("arch8", 8))) + 8
     conf_chip(d, x + w - cw - 4, y + (4 if hero else 2), story["conf"])
